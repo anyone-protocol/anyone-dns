@@ -1,4 +1,4 @@
-name: Build, Publish, & Deploy Anyone DNS Image
+name: Build & Publish Anyone DNS Image
 
 on:
   push:
@@ -42,22 +42,5 @@ jobs:
           echo IMAGE_ID=$IMAGE_ID
           echo VERSION=$VERSION
 
-          echo -e "{\"deploy\":\"$VERSION\",\"commit_sha\":\"${GITHUB_SHA}\"}" > deploy-vars.json
-
           docker tag $IMAGE_NAME $IMAGE_ID:${GITHUB_SHA}
           docker push $IMAGE_ID:${GITHUB_SHA}
-      
-      - name: Deploy new version
-        env:
-          NOMAD_CACERT: operations/admin-ui-ca.crt
-          NOMAD_TOKEN: ${{ secrets.NOMAD_TOKEN_ANYONE_DNS_DEPLOY }}
-          NOMAD_ADDR: ${{ secrets.NOMAD_ADDR }}
-        run: |
-          curl -L https://releases.hashicorp.com/nomad/1.10.2/nomad_1.10.2_linux_amd64.zip -o nomad.zip
-          unzip nomad.zip
-
-          if grep -q "stage" deploy-vars.json; then
-            ./nomad job run -var="commit_sha=${GITHUB_SHA}" operations/anyone-dns-stage.hcl
-          else
-            ./nomad job run -var="commit_sha=${GITHUB_SHA}" operations/anyone-dns-live.hcl
-          fi
