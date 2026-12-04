@@ -1,6 +1,12 @@
 variable "commit_sha" {
   type        = string
   description = "The git commit SHA to use for the runtime image tag"
+  default     = "8658b53f3d0cd3889a2a3c2c2abf66e6a122ae80" // master
+}
+variable "anyone_client_tag" {
+  type        = string
+  description = "The anyone client container image tag to deploy for the anyone-dns stage relay task"
+  default     = "631f3c9805513000a13113e8b48b6b4ce262689b" // v0.4.11.0-beta
 }
 
 job "anyone-dns-stage" {
@@ -94,7 +100,7 @@ job "anyone-dns-stage" {
       driver = "docker"
 
       config {
-        image = "ghcr.io/anyone-protocol/ator-protocol-stage-amd64:2d559746822beae5ee6a74729e619d9dcf796073" # anyone-dns-beta
+        image = "ghcr.io/anyone-protocol/ator-protocol-dev-amd64:${var.anyone_client_tag}"
         volumes = [
           "local/anonrc:/etc/anon/anonrc",
           "secrets/hidden-service:/var/lib/anon/anyone-dns"
