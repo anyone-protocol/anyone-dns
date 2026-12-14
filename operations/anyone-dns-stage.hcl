@@ -6,7 +6,7 @@ variable "commit_sha" {
 variable "anyone_client_tag" {
   type        = string
   description = "The anyone client container image tag to deploy for the anyone-dns stage relay task"
-  default     = "aab4bb1e2e33a67243b59d5afac1cc583db7924f" // v0.4.11.0
+  default     = "ddd0d37e3ddd0cb57a88aa6065c6ee30933f1506" // v0.4.11.1
 }
 
 job "anyone-dns-stage" {
